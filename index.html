@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teradek - 捕获。分享。</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0a0a0a;
+            --dark-bg: #1a1a1a;
+            --dark-card: #2a2a2a;
+            --text-light: #ffffff;
+            --text-secondary: #b0b0b0;
+            --accent-red: #e63946;
+            --accent-red-hover: #d62828;
+            --border-color: #333333;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            padding: 1rem 2rem;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-red);
+            text-decoration: none;
+            letter-spacing: 0.05em;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--accent-red);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-red);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .cta-button {
+            background-color: var(--accent-red);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .cta-button:hover {
+            background-color: var(--accent-red-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 60px;
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            text-align: center;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(230, 57, 70, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        .hero .tagline {
+            font-size: 1.5rem;
+            color: var(--accent-red);
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-buttons .cta-button {
+            padding: 1rem 2rem;
+            font-size: 1rem;
+        }
+
+        .secondary-button {
+            background-color: transparent;
+            border: 2px solid var(--accent-red);
+            color: var(--accent-red);
+        }
+
+        .secondary-button:hover {
+            background-color: var(--accent-red);
+            color: white;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-red);
+        }
+
+        /* Products Section */
+        .products {
+            background-color: var(--dark-bg);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .product-card {
+            background-color: var(--dark-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(230, 57, 70, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .product-card:hover::before {
+            left: 100%;
+        }
+
+        .product-card:hover {
+            border-color: var(--accent-red);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(230, 57, 70, 0.2);
+        }
+
+        .product-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent-red);
+        }
+
+        .product-card .subtitle {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .product-card ul {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-card li {
+            padding: 0.5rem 0;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .product-card li:last-child {
+            border-bottom: none;
+        }
+
+        .product-card li::before {
+            content: '▸ ';
+            color: var(--accent-red);
+            margin-right: 0.5rem;
+        }
+
+        /* Solutions Section */
+        .solutions {
+            background-color: var(--primary-dark);
+        }
+
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .solution-card {
+            background: linear-gradient(135deg, var(--dark-card) 0%, rgba(230, 57, 70, 0.05) 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .solution-card:hover {
+            border-color: var(--accent-red);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(230, 57, 70, 0.15);
+        }
+
+        .solution-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--accent-red);
+        }
+
+        .solution-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Features Section */
+        .features {
+            background-color: var(--dark-bg);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-item {
+            padding: 2rem;
+            background-color: var(--dark-card);
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-red);
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateX(10px);
+        }
+
+        .feature-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent-red);
+        }
+
+        .feature-item p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Comparison Table */
+        .comparison {
+            background-color: var(--primary-dark);
+            margin-top: 3rem;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-top: 2rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--dark-card);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th {
+            background-color: var(--dark-bg);
+            color: var(--accent-red);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        tr:hover {
+            background-color: rgba(230, 57, 70, 0.05);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-bg);
+            border-top: 1px solid var(--border-color);
+            padding: 3rem 2rem;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-red);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border-color);
+            padding-top: 2rem;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+                width: 100%;
+            }
+
+            nav a {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .tagline {
+                font-size: 1.2rem;
+            }
+
+            section h2 {
+                font-size: 1.8rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero-buttons .cta-button {
+                width: 100%;
+            }
+
+            .products-grid,
+            .solutions-grid,
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-3 {
+            margin-top: 3rem;
+        }
+
+        .mb-2 {
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">TERADEK</a>
+            <nav>
+                <a href="#products">产品</a>
+                <a href="#solutions">解决方案</a>
+                <a href="#features">特性</a>
+                <a href="#support">支持</a>
+                <a href="#about">关于</a>
+                <button class="cta-button">联系销售</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>捕获。分享。</h1>
+            <p class="tagline">专业级无线视频传输和制作流媒体解决方案</p>
+            <p>Teradek 提供业界领先的零延迟无线视频传输、镜头控制和制作流媒体技术，为电影、广播、体育和公共安全领域的专业人士服务。</p>
+            <div class="hero-buttons">
+                <button class="cta-button">探索产品</button>
+                <button class="cta-button secondary-button">了解更多</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <h2>产品线</h2>
+        <div class="products-grid">
+            <!-- Bolt 6 Series -->
+            <div class="product-card fade-in">
+                <h3>Bolt 6 系列</h3>
+                <p class="subtitle">6GHz 零延迟无线视频</p>
+                <ul>
+                    <li>零延迟视频传输</li>
+                    <li>最远 10,000 英尺传输距离</li>
+                    <li>增强型 10-bit 4:2:2 无线视频</li>
+                    <li>AES-256 加密</li>
+                    <li>FCC/CE 完全符合</li>
+                    <li>支持 4K 解决方案</li>
+                    <li>与 SmallHD 监视器集成</li>
+                </ul>
+                <button class="cta-button" style="width: 100%;">了解详情</button>
+            </div>
+
+            <!-- RT + CTRL.5 -->
+            <div class="product-card fade-in">
+                <h3>Teradek RT</h3>
+                <p class="subtitle">镜头控制，重新定义</p>
+                <ul>
+                    <li>无限可定制的无线镜头控制</li>
+                    <li>零延迟 1:1 通信</li>
+                    <li>支持 Sony、RED、ARRI</li>
+                    <li>FHSS 2.4GHz 无线</li>
+                    <li>菊花链电机连接</li>
+                    <li>第三方集成支持</li>
+                    <li>SmallHD 实时叠加</li>
+                </ul>
+                <button class="cta-button" style="width: 100%;">了解详情</button>
+            </div>
+
+            <!-- Serv Series -->
+            <div class="product-card fade-in">
+                <h3>Serv 系列</h3>
+                <p class="subtitle">从片场到后期的流媒体</p>
+                <ul>
+                    <li>色彩精准、即时可审阅</li>
+                    <li>256 位端到端加密</li>
+                    <li>个人查看者访问控制</li>
+                    <li>用户专属水印</li>
+                    <li>实时 4K HDR 协作</li>
+                    <li>Frame.io、Sony Ci 集成</li>
+                    <li>Teradek TV 云平台</li>
+                </ul>
+                <button class="cta-button" style="width: 100%;">了解详情</button>
+            </div>
+
+            <!-- Prism Series -->
+            <div class="product-card fade-in">
+                <h3>Prism 系列</h3>
+                <p class="subtitle">获奖的 H.264/HEVC 编码器</p>
+                <ul>
+                    <li>4K HDR 视频编码/解码</li>
+                    <li>超低延迟（玻璃到玻璃 80ms）</li>
+                    <li>多种部署方案</li>
+                    <li>支持 DASH、HLS、RIST 等</li>
+                    <li>现场贡献和直播流媒体</li>
+                    <li>Teradek Cloud/Core 管理</li>
+                    <li>私有蜂窝绑定支持</li>
+                </ul>
+                <button class="cta-button" style="width: 100%;">了解详情</button>
+            </div>
+
+            <!-- Ranger -->
+            <div class="product-card fade-in">
+                <h3>Ranger</h3>
+                <p class="subtitle">远距离无线广播传输</p>
+                <ul>
+                    <li>长距离无线传输</li>
+                    <li>可靠的广播级性能</li>
+                    <li>专业级编码质量</li>
+                    <li>多频道支持</li>
+                    <li>实时监控和控制</li>
+                    <li>易于部署和维护</li>
+                    <li>广播标准符合</li>
+                </ul>
+                <button class="cta-button" style="width: 100%;">了解详情</button>
+            </div>
+
+            <!-- Mobile Connectivity -->
+            <div class="product-card fade-in">
+                <h3>移动连接</h3>
+                <p class="subtitle">随处可得的无线连接</p>
+                <ul>
+                    <li>Mission Link 移动连接</li>
+                    <li>Data 流量服务</li>
+                    <li>Node 5G 调制解调器</li>
+                    <li>灵活的数据套餐</li>
+                    <li>全球覆盖</li>
+                    <li>可靠的蜂窝绑定</li>
+                    <li>实时连接管理</li>
+                </ul>
+                <button class="cta-button" style="width: 100%;">了解详情</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions Section -->
+    <section id="solutions" class="solutions">
+        <h2>解决方案</h2>
+        <div class="solutions-grid">
+            <div class="solution-card fade-in">
+                <h3>电影制作</h3>
+                <p>零延迟无线监看、无线镜头控制、无线摄影机控制和制作流媒体，为电影制作提供完整的工作流解决方案。</p>
+            </div>
+            <div class="solution-card fade-in">
+                <h3>广播与流媒体</h3>
+                <p>云控视频路由、突发新闻覆盖、现场直播制作，为广播和流媒体提供专业级的传输和管理工具。</p>
+            </div>
+            <div class="solution-card fade-in">
+                <h3>公共安全</h3>
+                <p>实时态势感知和视频传输，为公共安全部门提供关键的现场监控和信息传递能力。</p>
+            </div>
+            <div class="solution-card fade-in">
+                <h3>体育转播</h3>
+                <p>无线漫游摄影机、私有无线网络和车载绑定流媒体，为体育赛事提供灵活的转播解决方案。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <h2>核心特性</h2>
+        <div class="features-grid">
+            <div class="feature-item fade-in">
+                <h4>零延迟传输</h4>
+                <p>业界领先的零延迟无线视频传输技术，确保实时监看和控制。</p>
+            </div>
+            <div class="feature-item fade-in">
+                <h4>军事级安全</h4>
+                <p>256 位端到端加密和个人查看者访问控制，保护您的内容安全。</p>
+            </div>
+            <div class="feature-item fade-in">
+                <h4>4K HDR 支持</h4>
+                <p>支持增强型 10-bit 4:2:2 无线视频和 4K HDR 流媒体传输。</p>
+            </div>
+            <div class="feature-item fade-in">
+                <h4>云平台集成</h4>
+                <p>Teradek TV 和 Teradek Cloud/Core 提供强大的云端管理和协作功能。</p>
+            </div>
+            <div class="feature-item fade-in">
+                <h4>多设备兼容</h4>
+                <p>支持 Sony、RED、ARRI 等主流摄影机和监视器的无缝集成。</p>
+            </div>
+            <div class="feature-item fade-in">
+                <h4>专业支持</h4>
+                <p>Pro Care 服务和专业技术支持，确保您的制作顺利进行。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="comparison">
+        <h2>产品对比</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>产品</th>
+                        <th>传输距离</th>
+                        <th>延迟</th>
+                        <th>分辨率</th>
+                        <th>加密</th>
+                        <th>价格范围</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Bolt 6 XT</td>
+                        <td>10,000 英尺</td>
+                        <td>零延迟</td>
+                        <td>4K</td>
+                        <td>AES-256</td>
+                        <td>$3,000+</td>
+                    </tr>
+                    <tr>
+                        <td>Bolt 6 LT</td>
+                        <td>5,000 英尺</td>
+                        <td>零延迟</td>
+                        <td>1080p/4K</td>
+                        <td>AES-256</td>
+                        <td>$1,500+</td>
+                    </tr>
+                    <tr>
+                        <td>Teradek RT CTRL.5</td>
+                        <td>300 英尺</td>
+                        <td>1:1 通信</td>
+                        <td>N/A</td>
+                        <td>FHSS</td>
+                        <td>$3,749</td>
+                    </tr>
+                    <tr>
+                        <td>Serv 4K</td>
+                        <td>全球</td>
+                        <td>实时</td>
+                        <td>4K HDR</td>
+                        <td>256-bit</td>
+                        <td>$3,140+</td>
+                    </tr>
+                    <tr>
+                        <td>Prism Jetpack</td>
+                        <td>全球</td>
+                        <td>80ms</td>
+                        <td>4K</td>
+                        <td>是</td>
+                        <td>$5,000+</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Support Section -->
+    <section id="support" style="background-color: var(--dark-bg);">
+        <h2>支持与服务</h2>
+        <div class="features-grid">
+            <div class="feature-item fade-in">
+                <h4>下载中心</h4>
+                <p>获取最新的固件、驱动程序和软件更新。</p>
+            </div>
+            <div class="feature-item fade-in">
+                <h4>用户指南</h4>
+                <p>详细的产品文档和使用指南。</p>
+            </div>
+            <div class="feature-item fade-in">
+                <h4>常见问题</h4>
+                <p>快速解答常见的技术问题。</p>
+            </div>
+            <div class="feature-item fade-in">
+                <h4>Pro Care</h4>
+                <p>专业级的维修和支持服务。</p>
+            </div>
+            <div class="feature-item fade-in">
+                <h4>技术支持</h4>
+                <p>联系我们的技术支持团队获得帮助。</p>
+            </div>
+            <div class="feature-item fade-in">
+                <h4>维修条款</h4>
+                <p>了解我们的维修政策和保修条款。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" style="background-color: var(--primary-dark);">
+        <h2>关于 Teradek</h2>
+        <div style="max-width: 800px; margin: 2rem auto; text-align: center;">
+            <p style="font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 2rem;">
+                Teradek 是全球领先的无线视频传输和制作流媒体技术提供商。我们为电影制作、广播、体育和公共安全领域的专业人士提供创新的解决方案。
+            </p>
+            <p style="font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 2rem;">
+                我们的产品以零延迟、高可靠性和军事级安全著称，已被全球数千家制作公司和广播机构采用。
+            </p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-top: 3rem;">
+                <div>
+                    <h4 style="color: var(--accent-red); margin-bottom: 1rem;">博客</h4>
+                    <p style="color: var(--text-secondary);">最新的行业资讯和技术文章</p>
+                </div>
+                <div>
+                    <h4 style="color: var(--accent-red); margin-bottom: 1rem;">经销商</h4>
+                    <p style="color: var(--text-secondary);">查找您附近的授权经销商</p>
+                </div>
+                <div>
+                    <h4 style="color: var(--accent-red); margin-bottom: 1rem;">招聘</h4>
+                    <p style="color: var(--text-secondary);">加入我们的全球团队</p>
+                </div>
+                <div>
+                    <h4 style="color: var(--accent-red); margin-bottom: 1rem;">学生折扣</h4>
+                    <p style="color: var(--text-secondary);">为学生提供特殊优惠</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#products">产品</a>
+                <a href="#solutions">解决方案</a>
+                <a href="#support">支持</a>
+                <a href="#about">关于</a>
+                <a href="#">隐私政策</a>
+                <a href="#">条款和条件</a>
+                <a href="#">联系我们</a>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Teradek. 版权所有。保留所有权利。</p>
+                <p style="margin-top: 1rem;">捕获。分享。</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.product-card, .solution-card, .feature-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Button click handlers
+        document.querySelectorAll('.cta-button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                if (this.textContent.includes('联系销售') || this.textContent.includes('探索产品') || this.textContent.includes('了解更多')) {
+                    e.preventDefault();
+                    alert('感谢您的兴趣！请访问我们的官方网站获取更多信息。');
+                }
+            });
+        });
+
+        // Mobile menu toggle (if needed)
+        window.addEventListener('resize', function() {
+            if (window.innerWidth < 768) {
+                document.querySelector('nav').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
